@@ -16,9 +16,13 @@ test('scrolling to the bottom loads more paragraphs', async ({ page }) => {
   await expect(paragraphs.first()).toBeVisible();
   const initial = await paragraphs.count();
 
-  await page.mouse.wheel(0, 10000);
-
-  await expect.poll(() => paragraphs.count()).toBeGreaterThan(initial);
+  // Keep scrolling while polling: a single scroll can fire before the page's scroll handler is ready
+  await expect
+    .poll(async () => {
+      await page.mouse.wheel(0, 10000);
+      return paragraphs.count();
+    })
+    .toBeGreaterThan(initial);
 });
 
 test('repeated scrolling keeps appending content', async ({ page }) => {

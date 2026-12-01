@@ -23,7 +23,10 @@ test('ad can be closed with the Close link', async ({ page }) => {
 });
 
 test('ad can be closed by clicking outside of it', async ({ page }) => {
-  await page.locator('.underlay').click({ position: { x: 10, y: 10 } });
+  // Click the bottom-right corner: the top-left is covered by the site's home link
+  const underlay = page.locator('.underlay');
+  const box = await underlay.boundingBox();
+  await underlay.click({ position: { x: box!.width - 10, y: box!.height - 10 } });
 
   await expect(page.locator('#modal')).toBeHidden();
 });
