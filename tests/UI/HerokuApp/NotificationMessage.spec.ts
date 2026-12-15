@@ -10,7 +10,7 @@ test.beforeEach(async ({ page }) => {
 
 test('page loads with heading, description and link', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Notification Message' })).toBeVisible();
-  await expect(page.getByText('The message displayed above the heading is randomly chosen')).toBeVisible();
+  await expect(page.getByText('The message displayed above the heading is a notification message')).toBeVisible();
   await expect(page.getByRole('link', { name: 'Click here' })).toBeVisible();
 });
 
